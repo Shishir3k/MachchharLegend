@@ -13,20 +13,23 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <!-- Interactive background mosquito swarm canvas (tap/click mosquitoes to squash them!) -->
+    <!-- Smooth GSAP Scroll Progress Bar -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Interactive background mosquito swarm canvas -->
     <canvas id="swarm-canvas" aria-hidden="true"></canvas>
 
     <!-- Floating top controls -->
-    <header class="topbar">
+    <header class="topbar" id="topbar">
       <div class="brand-chip">
         <img src="./assets/app-icon.jpg" alt="Machchhar Legend icon" />
         <span>Machchhar Legend</span>
       </div>
 
       <div class="topbar-actions">
-        <div class="kill-chip" id="kill-chip" title="Click mosquitoes flying around!">
-          <span class="dot"></span>
-          <span>Squashed: <strong id="kill-count">0</strong></span>
+        <div class="kill-chip" id="kill-chip" title="Click mosquitoes flying around this page!">
+          <img class="tiny-bug" src="./assets/logo_mosquito.png" alt="" aria-hidden="true" />
+          <span>Kills: <strong id="kill-count">0</strong></span>
         </div>
         <button class="icon-chip" id="btn-theme" aria-label="Toggle dark/light theme" title="Switch Theme">
           <span id="theme-icon">🌙</span>
@@ -36,28 +39,28 @@
 
     <main>
       <!-- HERO SECTION -->
-      <section class="hero">
+      <section class="hero" id="hero">
         <div class="hero-content">
-          <div class="live-badge" id="live-badge">
+          <div class="live-badge hero-anim" id="live-badge">
             <span class="pulse-dot"></span>
             <span id="badge-text">Checking latest release...</span>
           </div>
 
           <!-- Slamming wall-stuck comic wordmark matching the real game! -->
-          <div class="slam-logo" aria-label="Machchhar Legend">
+          <div class="slam-logo" id="slam-logo" aria-label="Machchhar Legend">
             <div class="slam-row" id="slam-top"></div>
             <div class="slam-row bottom" id="slam-bottom"></div>
           </div>
 
-          <p class="hero-sub">
+          <p class="hero-sub hero-anim">
             Hold to aim. Release to fire. Outsmart the most annoying red-bellied mosquito ever sketched.
             <strong>Zero ads. ~5.6 MB. Live leaderboards.</strong>
           </p>
 
           <!-- Direct One-Tap Latest GitHub Release Download -->
-          <div class="cta-wrap">
+          <div class="cta-wrap hero-anim">
             <a
-              class="download-btn"
+              class="download-btn magnetic"
               id="btn-download"
               href="https://github.com/Shishir3k/MachchharLegend/releases/latest"
               target="_blank"
@@ -68,12 +71,13 @@
                 <strong>DOWNLOAD APK</strong>
                 <small id="dl-meta">Latest release from GitHub</small>
               </span>
+              <span class="btn-shine" aria-hidden="true"></span>
             </a>
 
             <a class="ghost-link" href="#install">How to install? ↓</a>
           </div>
 
-          <div class="hero-stats" id="hero-stats">
+          <div class="hero-stats hero-anim" id="hero-stats">
             <div class="stat-pill">
               <strong id="stat-version">v1.0.0</strong>
               <span>Version</span>
@@ -88,61 +92,63 @@
             </div>
           </div>
 
-          <p class="mini-tip">Psst… tap the mosquitoes buzzing around this page! 👆</p>
+          <p class="mini-tip hero-anim">Tap the mosquitoes buzzing around this page to rack up kills!</p>
         </div>
 
-        <!-- Real App Screenshot in Sleek Phone Mockup -->
-        <div class="hero-preview reveal">
-          <div class="phone-frame" id="phone-frame">
-            <span class="phone-btn btn-vol-up" aria-hidden="true"></span>
-            <span class="phone-btn btn-vol-dn" aria-hidden="true"></span>
-            <span class="phone-btn btn-pwr" aria-hidden="true"></span>
-            <div class="phone-screen">
-              <div class="phone-camera" aria-hidden="true"></div>
-              <img
-                class="phone-shot"
-                src="./assets/game-screenshot.png"
-                alt="Machchhar Legend real gameplay screenshot"
-                draggable="false"
-              />
-              <div class="phone-glare" aria-hidden="true"></div>
+        <!-- Real App Screenshot in Sleek 3D Interactive Phone Frame -->
+        <div class="hero-preview" id="hero-preview">
+          <div class="phone-tilt" id="phone-tilt">
+            <div class="phone-frame" id="phone-frame">
+              <span class="phone-btn btn-vol-up" aria-hidden="true"></span>
+              <span class="phone-btn btn-vol-dn" aria-hidden="true"></span>
+              <span class="phone-btn btn-pwr" aria-hidden="true"></span>
+              <div class="phone-screen">
+                <div class="phone-camera" aria-hidden="true"></div>
+                <img
+                  class="phone-shot"
+                  src="./assets/game-screenshot.png"
+                  alt="Machchhar Legend real gameplay screenshot"
+                  draggable="false"
+                />
+                <div class="phone-glare" id="phone-glare" aria-hidden="true"></div>
+              </div>
             </div>
+            <div class="sticker sticker-1">NO ADS!</div>
+            <div class="sticker sticker-2">AUTO UPDATE!</div>
           </div>
-          <div class="sticker sticker-1">NO ADS!</div>
-          <div class="sticker sticker-2">AUTO UPDATE!</div>
         </div>
       </section>
 
       <!-- FEATURES -->
       <section class="section" id="features">
-        <h2 class="section-title reveal">Why Players Love It</h2>
+        <h2 class="section-title gs-title">Why Players Love It</h2>
         <div class="features-grid">
-          <article class="feature-card reveal">
+          <article class="feature-card gs-feature">
             <div class="f-icon">✍️</div>
             <h3>Sketchy Comic UI</h3>
             <p>Crisp hand-drawn ink outlines, slamming wall-stuck logo, cracked sketch hearts, and pure chaotic meme charm.</p>
           </article>
-          <article class="feature-card reveal">
+          <article class="feature-card gs-feature">
             <div class="f-icon">🦟</div>
             <h3>Real Erratic AI</h3>
             <p>Darts, hovers, dives, and jukes backward unexpectedly. Every kill makes the next mosquito even faster!</p>
           </article>
-          <article class="feature-card reveal">
+          <article class="feature-card gs-feature">
             <div class="f-icon">🌗</div>
             <h3>Auto Dark & Light</h3>
             <p>Switches cleanly between bright sketchbook paper and dark chalkboard mode right with your phone theme.</p>
           </article>
-          <article class="feature-card reveal">
+          <article class="feature-card gs-feature">
             <div class="f-icon">🏆</div>
             <h3>Global Leaderboards</h3>
             <p>Live Daily, Weekly, Monthly & All-Time rankings. One permanent profile per phone—no email or password needed!</p>
           </article>
-          <article class="feature-card reveal">
+          <article class="feature-card gs-feature">
             <div class="f-icon">🔄</div>
             <h3>Auto Update Pop-Up</h3>
             <p>Whenever a new version drops on GitHub Releases, the game notifies you automatically inside the app.</p>
           </article>
-          <article class="feature-card reveal">
+          <article class="feature-card gs-feature">
             <div class="f-icon">🪶</div>
             <h3>Tiny & Clean</h3>
             <p>Around 5.6 MB download. Zero ads, zero trackers, only Internet and Vibration permissions.</p>
@@ -151,8 +157,8 @@
       </section>
 
       <!-- LIVE RELEASE NOTES -->
-      <section class="section release-section reveal" id="release">
-        <div class="release-card">
+      <section class="section release-section" id="release">
+        <div class="release-card gs-release">
           <div class="release-head">
             <div>
               <span class="release-tag" id="release-tag">LATEST RELEASE</span>
@@ -164,7 +170,7 @@
             Loading patch notes from GitHub Releases...
           </div>
           <div class="release-actions">
-            <a class="btn-sketch primary" id="btn-download-2" href="https://github.com/Shishir3k/MachchharLegend/releases/latest" target="_blank" rel="noopener noreferrer">
+            <a class="btn-sketch primary magnetic" id="btn-download-2" href="https://github.com/Shishir3k/MachchharLegend/releases/latest" target="_blank" rel="noopener noreferrer">
               ⬇ Download Latest APK
             </a>
             <a class="btn-sketch secondary" href="https://github.com/Shishir3k/MachchharLegend/releases" target="_blank" rel="noopener noreferrer">
@@ -176,20 +182,20 @@
 
       <!-- SUPER EASY 3-STEP INSTALL GUIDE -->
       <section class="section" id="install">
-        <h2 class="section-title reveal">Install in 30 Seconds</h2>
-        <p class="section-sub reveal">No GitHub experience needed — just follow these 3 quick taps on Android:</p>
+        <h2 class="section-title gs-title">Install in 30 Seconds</h2>
+        <p class="section-sub gs-title">No GitHub experience needed — just follow these 3 quick taps on Android:</p>
         <div class="steps-grid">
-          <div class="step-card reveal">
+          <div class="step-card gs-step">
             <div class="step-num">1</div>
             <h3>Tap Download APK</h3>
             <p>Hit the yellow button above. If your browser asks <em>"File might be harmful"</em>, tap <strong>Download anyway</strong>.</p>
           </div>
-          <div class="step-card reveal">
+          <div class="step-card gs-step">
             <div class="step-num">2</div>
             <h3>Allow Unknown Apps</h3>
             <p>Open the downloaded file → tap <strong>Settings</strong> → turn <strong>Allow from this source</strong> ON → go back.</p>
           </div>
-          <div class="step-card reveal">
+          <div class="step-card gs-step">
             <div class="step-num">3</div>
             <h3>Play Protect Prompt</h3>
             <p>If Play Protect pops up for an indie APK, tap <strong>More details</strong> → <strong>Install anyway</strong>. Done! 🎉</p>
@@ -197,31 +203,62 @@
         </div>
       </section>
 
-      <!-- FAQ -->
+      <!-- SMOOTH ANIMATED FAQ ACCORDION -->
       <section class="section faq-section" id="faq">
-        <h2 class="section-title reveal">Quick Questions</h2>
+        <h2 class="section-title gs-title">Quick Questions</h2>
         <div class="faq-list">
-          <details class="faq-item reveal">
-            <summary>Why does Android show a warning when installing?</summary>
-            <p>Because Machchhar Legend is a free, fan-made indie game distributed directly from GitHub instead of the Google Play Store. Android shows the exact same warning for every sideloaded APK.</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary>Will I lose my score when updating?</summary>
-            <p>No! Your profile is tied securely to a SHA-256 hash of your device ID—updating or even reinstalling restores your name and high score automatically.</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary>How do future updates work?</summary>
-            <p>Whenever a new release is published on GitHub, your installed app automatically shows an <strong>UPDATE NOW</strong> pop-up with the latest APK link.</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary>Is it free? Are there ads?</summary>
-            <p>100% free, zero ads, zero in-app purchases, and zero account signup.</p>
-          </details>
+          <div class="faq-item gs-faq">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Why does Android show a warning when installing?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Because Machchhar Legend is a free, fan-made indie game distributed directly from GitHub instead of the Google Play Store. Android shows the exact same warning for every sideloaded APK.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item gs-faq">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Will I lose my score when updating?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                No! Your profile is tied securely to a SHA-256 hash of your device ID—updating or even reinstalling restores your name and high score automatically.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item gs-faq">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>How do future updates work?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Whenever a new release is published on GitHub, your installed app automatically shows an <strong>UPDATE NOW</strong> pop-up with the latest APK link.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item gs-faq">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Is it free? Are there ads?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                100% free, zero ads, zero in-app purchases, and zero account signup.
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
+    <footer class="footer gs-footer">
       <div class="footer-inner">
         <div class="footer-brand">
           <img src="./assets/app-icon.jpg" alt="Icon" />
@@ -236,6 +273,9 @@
       </div>
     </footer>
 
+    <!-- GSAP 3 + ScrollTrigger (industry-standard 60fps animation engine) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
     <script src="./script.js"></script>
   </body>
 </html>

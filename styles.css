@@ -37,6 +37,19 @@ body {
   background-size: 24px 24px;
 }
 
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 4px;
+  z-index: 60;
+  background: linear-gradient(90deg, var(--accent), var(--red));
+  box-shadow: 0 2px 10px rgba(239, 68, 68, 0.45);
+  pointer-events: none;
+}
+
 /* Interactive floating mosquito canvas */
 #swarm-canvas {
   position: fixed;
@@ -59,6 +72,21 @@ body {
   justify-content: space-between;
   padding: 14px clamp(14px, 4vw, 32px);
   pointer-events: none;
+  transition: background 0.25s ease, backdrop-filter 0.25s ease, border-color 0.25s ease;
+  border-bottom: 2px solid transparent;
+}
+
+.topbar.scrolled {
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom-color: rgba(128, 128, 128, 0.18);
+}
+
+.tiny-bug {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
 }
 
 .brand-chip,
@@ -281,6 +309,7 @@ main .step-card,
 
 .download-btn {
   position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 14px;
@@ -291,24 +320,33 @@ main .step-card,
   box-shadow: 6px 6px 0 var(--ink);
   border-radius: 16px 22px 15px 20px / 19px 14px 21px 16px;
   padding: 15px 26px;
-  transition: transform 0.14s ease, box-shadow 0.14s ease;
-  animation: ctaBounce 2.8s ease-in-out infinite;
+  transition: box-shadow 0.18s ease;
+  will-change: transform;
 }
 
 .download-btn:hover {
-  transform: translate(-2px, -3px) rotate(-1.2deg);
   box-shadow: 8px 9px 0 var(--red), 11px 12px 0 var(--ink);
-  animation-play-state: paused;
 }
 
 .download-btn:active {
-  transform: translate(3px, 4px);
   box-shadow: 2px 2px 0 var(--ink);
 }
 
-@keyframes ctaBounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+.btn-shine {
+  position: absolute;
+  top: -20%;
+  left: -40%;
+  width: 34%;
+  height: 140%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-22deg);
+  animation: btnShine 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes btnShine {
+  0%, 62% { left: -45%; }
+  100% { left: 135%; }
 }
 
 .dl-icon {
@@ -397,6 +435,13 @@ main .step-card,
   padding: 12px 18px;
 }
 
+.phone-tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  will-change: transform;
+}
+
 .phone-frame {
   position: relative;
   width: min(296px, 80vw);
@@ -410,18 +455,7 @@ main .step-card,
     14px 18px 34px rgba(0, 0, 0, 0.34),
     0 4px 12px rgba(0, 0, 0, 0.25);
   transform: rotate(2deg);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  animation: phoneFloat 4.2s ease-in-out infinite;
-}
-
-.phone-frame:hover {
-  animation-play-state: paused;
-  transform: rotate(0deg) translateY(-6px) scale(1.025);
-}
-
-@keyframes phoneFloat {
-  0%, 100% { transform: rotate(2deg) translateY(0); }
-  50% { transform: rotate(1deg) translateY(-8px); }
+  will-change: transform;
 }
 
 .phone-btn {
@@ -721,19 +755,58 @@ main .step-card,
   gap: 12px;
 }
 
+/* Smooth GSAP FAQ Dropdown Accordion */
 .faq-item {
-  padding: 14px 18px;
+  overflow: hidden;
+  padding: 0;
 }
 
-.faq-item summary {
-  cursor: pointer;
+.faq-trigger {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--ink);
   font-family: var(--font);
   font-weight: 900;
   font-size: 15px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
 }
 
-.faq-item p {
-  margin: 10px 0 2px;
+.faq-plus {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2.2px solid var(--ink);
+  background: var(--accent);
+  color: #111827;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.faq-item.open .faq-plus {
+  transform: rotate(45deg);
+  background: var(--red);
+  color: #ffffff;
+}
+
+.faq-panel {
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.faq-panel-inner {
+  padding: 0 18px 18px;
   font-size: 14px;
   line-height: 1.55;
   color: var(--muted);
@@ -791,16 +864,21 @@ main .step-card,
   color: var(--muted);
 }
 
-/* Scroll reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+/* Handled smoothly by GSAP (fallback visible if CDN offline) */
+.slam-letter {
+  opacity: 1;
+  transform: translateY(var(--sink)) rotate(var(--tilt));
+  animation: none;
 }
 
-.reveal.visible {
+.slam-letter .crack {
+  opacity: 0.92;
+  animation: none;
+}
+
+.reveal {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 /* Responsive */
